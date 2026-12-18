@@ -32,6 +32,31 @@ Open the frontend at [http://localhost:5173](http://localhost:5173). Vite proxie
 
 Press `Ctrl+C` to stop both processes.
 
+## Deploy frontend to Vercel and backend to Render
+
+The deployed frontend must call the Render API instead of using the local Vite proxy.
+
+### Render backend
+
+Use the project root as the Render service root. Configure:
+
+- Build command: `npm install`
+- Start command: `npm start`
+- Environment variable: `FRONTEND_ORIGIN=https://service-usage-dashboard-dusky.vercel.app`
+
+Render provides the `PORT` environment variable automatically. The Express server uses it.
+
+### Vercel frontend
+
+Use the project root as the Vercel project root. Configure:
+
+- Framework preset: `Vite`
+- Build command: `npm run build`
+- Output directory: `dist`
+- Environment variable: `VITE_API_URL=https://service-usage-dashboard-3o4y.onrender.com`
+
+After adding or changing `VITE_API_URL`, redeploy the Vercel project because Vite embeds `VITE_*` variables during the build.
+
 ## Run services separately
 
 Backend only:
